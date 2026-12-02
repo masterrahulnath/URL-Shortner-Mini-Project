@@ -77,8 +77,8 @@ npm install
 Create a `.env` file in the root directory.
 
 ```env
-PORT=8000
-MONGO_URL=mongodb://127.0.0.1:27017/URLShortner-database
+PORT=your_port_number
+MONGO_URL=your_mongodb_database_url
 ```
 
 Make sure MongoDB is running before starting the application.
