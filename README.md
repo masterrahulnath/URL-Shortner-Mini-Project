@@ -191,9 +191,26 @@ GET http://localhost:8000/url/analytics/abc123xy
 | 404 | Short URL not found |
 | 500 | Internal server error |
 
+## Latest Update: Server-Side Rendering with EJS
+
+Added a server-rendered homepage using **EJS (Embedded JavaScript)** and Express.
+
+### What's Added
+- Created a dynamic homepage accessible at `/home`.
+- Integrated EJS as the Express view engine.
+- Added an HTML form to generate short URLs directly from the browser.
+- Displayed the generated short URL after submission.
+- Added a dynamically populated table displaying all shortened URLs.
+- Included short IDs, original URLs and total click counts.
+- Integrated MongoDB data fetching with EJS templates using `res.render()`.
+
+### Implementation
+- `views/home.ejs` – EJS homepage template.
+- `routes/StaticPage.routes.js` – Routes for serving the static page.
+- Updated the URL generation controller to render the homepage with the generated URL and updated URL records.
+
 ## Future Improvements
 
-- Server-side rendering (SSR).
 - User authentication and authorization.
 - User-specific URL management.
 - Enhanced analytics.
