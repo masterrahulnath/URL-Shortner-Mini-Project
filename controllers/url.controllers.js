@@ -27,7 +27,11 @@ export async function handleGenerateShortUrl(req, res) {
         redirectedUrl: body.url,
         visitorHistory: [],
     })
-        return res.status(201).json({ id: shortID })
+        const allUrls = await URL.find({});
+        return res.render("home", {
+            id: shortID,
+            urls: allUrls,
+        })
     }
     catch(err) {
         return res.status(500).json({error: "Internal Server Error"});

@@ -3,6 +3,8 @@ import { router } from "./routes/url.routes.js";
 import { connectMongoDB } from "./connection.js";
 import { URL } from "./models/url.models.js";
 import dotenv from "dotenv";
+import path from "path";
+import { StaticRouter } from "./routes/StaticPage.routes.js";
 
 dotenv.config();
 
@@ -22,7 +24,15 @@ async function startServer() {
 }
 
 app.use(express.json());
+app.use(express.urlencoded({ extended : false }))
 app.use("/url", router);
+app.use("/home", StaticRouter);
+
+
+app.set("view engine", "ejs");
+app.set("views", path.resolve("./views"))
+
+
 
 app.get("/:shortUrl", async (req, res) => {
     const shortUrl = req.params.shortUrl;
